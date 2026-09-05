@@ -8,15 +8,15 @@ describe("Wonderland Bar & Grill Business Identity & Config", () => {
     expect(business.cuisine).toBe("Bar & Grill");
     expect(business.location.street).toBe("1113 Kahama Road");
     expect(business.location.city).toBe("Dar es Salaam");
-    expect(business.contact.whatsappNumber).toBe("255654120940");
-    expect(business.contact.whatsappDisplay).toBe("+255 654 120 940");
-    expect(business.ordering.whatsappBaseUrl).toBe("https://wa.me/255654120940");
+    expect(business.contact.whatsappNumber).toBe("255769443145");
+    expect(business.contact.whatsappDisplay).toBe("+255 769 443 145");
+    expect(business.ordering.whatsappBaseUrl).toBe("https://wa.me/255769443145");
   });
 
   it("generates correct WhatsApp URLs", () => {
-    expect(getWhatsAppUrl()).toBe("https://wa.me/255654120940");
+    expect(getWhatsAppUrl()).toBe("https://wa.me/255769443145");
     const testMsg = "Hello Wonderland Bar & Grill!";
-    expect(getWhatsAppUrl(testMsg)).toBe("https://wa.me/255654120940?text=Hello%20Wonderland%20Bar%20%26%20Grill!");
+    expect(getWhatsAppUrl(testMsg)).toBe("https://wa.me/255769443145?text=Hello%20Wonderland%20Bar%20%26%20Grill!");
   });
 });
 
