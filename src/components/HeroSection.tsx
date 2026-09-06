@@ -56,7 +56,7 @@ const HeroSection = () => {
         >
           Taste the Flame –{" "}
           <span className="gradient-gold-text block sm:inline">
-            Dar's Ultimate Bar & Grill
+            Tanzania's Ultimate Bar & Grill
           </span>
         </h1>
 

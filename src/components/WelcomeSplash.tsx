@@ -68,7 +68,7 @@ const WelcomeSplash = () => {
           className="font-body text-xs sm:text-sm font-bold uppercase tracking-[0.35em] text-white/80 animate-fade-in"
           style={{ animationDelay: "0.4s" }}
         >
-          Bar & Grill • Dar es Salaam
+          Bar & Grill • Tanzania
         </p>
 
         {/* Shimmering Flame Progress Line (4.4s) */}
