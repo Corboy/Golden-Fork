@@ -1,79 +1,38 @@
-# Golden Fork — Digital Menu & WhatsApp Ordering
+# Golden Fork: Digital Menu and WhatsApp Ordering
 
-A modern, high-performance digital menu and instant WhatsApp ordering platform for **Golden Fork (Swahili Cuisine)** located in Mikocheni, Dar es Salaam, Tanzania.
+Golden Fork’s mobile-friendly menu for Swahili cuisine in Mikocheni, Dar es Salaam. Diners can search dishes, build a cart, and enter delivery or office lunch details before sending an order to the restaurant through WhatsApp. The site drafts the message. It does not take payment or confirm fulfillment.
 
----
+## Run locally
 
-## 🍽️ About Golden Fork
+Use Node.js 22 LTS or newer and npm. 
 
-Golden Fork brings authentic coastal Swahili culinary heritage to Dar es Salaam. Specializing in aromatic Biryanis, authentic Pilau, Coconut Fish (Samaki wa Kupaka), charcoal grilled meats, ugali platters, and fresh office lunches.
-
-- **Location**: 4 Kitambaa St, Mikocheni, Dar es Salaam, Tanzania
-- **WhatsApp Ordering**: [+255 654 120 940](https://wa.me/255654120940)
-- **Cuisine**: Authentic Swahili Cuisine
-
----
-
-## ✨ Features
-
-- **📱 Mobile-First Experience**: Optimized for seamless food discovery and rapid checkout on all devices.
-- **🍛 Comprehensive Swahili Menu**: Categorized by Popular, Rice Dishes, Chicken, Beef, Fish & Seafood, Ugali Specialties, Vegetarian & Sides, and Fresh Juices.
-- **⚡ Instant WhatsApp Checkout**: Add items to cart, enter delivery/office details, and generate a formatted WhatsApp order with a single click.
-- **🏢 Office Lunch & Catering Support**: Dedicated office delivery fields and custom request forms for group catering.
-- **🔍 Fast Live Search**: Instant filtering across all dishes, descriptions, and ingredients.
-- **🎨 Warm Gold & Charcoal Aesthetic**: Sophisticated visual branding inspired by Swahili coastal culinary culture.
-
----
-
-## 🛠️ Tech Stack
-
-- **Framework**: React 18 + TypeScript + Vite
-- **Styling**: Tailwind CSS + Lucide Icons + Shadcn UI primitives
-- **State Management**: React Context API (`CartContext`)
-- **Animations**: CSS animations + custom intersection observer fade hooks
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js `^22.13.0 || >=24.0.0` or compatible
-- npm or bun
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Corboy/zebra-street-luxe.git golden-fork
-cd golden-fork
-
-# Install dependencies
-npm install
-
-# Run the development server
+```sh
+git clone https://github.com/Corboy/Golden-Fork.git
+cd Golden-Fork
+npm ci
 npm run dev
 ```
 
-The application will be available at `http://localhost:8080`.
+Open <http://localhost:8080>. The app uses React 18, TypeScript, Vite and Tailwind CSS. No service setup is required for the existing menu and order-draft flow.
 
-### Build & Testing
+## Where to make changes
 
-```bash
-# Typecheck
-npx tsc --noEmit
+- `src/data/golden-fork-menu.ts` contains dishes, menu categories and prices.
+- `src/config/business.ts` contains restaurant details and the WhatsApp order destination. Update the structured metadata in `index.html` if the public contact details change.
+- `src/contexts/CartContext.tsx` manages the basket; `src/components/OrderSection.tsx` handles checkout steps and constructs the message.
+- `public/brand/`, `public/favicon.svg` and `public/site.webmanifest` are the public brand and install assets.
 
-# Lint
-npm run lint
+## Check and build
 
-# Production build
-npm run build
-
-# Unit test suite
+```sh
 npm run test
+npm run lint
+npm run build
+npm run preview
 ```
 
----
+Search for a menu item, add it to the basket, and verify the delivery flow generates the right WhatsApp draft without sending it. The production build is written to `dist/`. Use a static host that rewrites client-side routes to `index.html`.
 
-## 📄 License & Ownership
+## Ownership
 
 © Golden Fork — Swahili Cuisine. All rights reserved.
